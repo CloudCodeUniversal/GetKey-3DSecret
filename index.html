@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cat3Secret Key System</title>
+<style>
+    /* Reset dan dasar */
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, #6a11cb, #2575fc);
+        color: #fff;
+    }
+
+    /* Container UI */
+    .key-container {
+        background: rgba(0,0,0,0.6);
+        padding: 30px 40px;
+        border-radius: 25px;
+        box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+        text-align: center;
+        width: 350px;
+        transition: transform 0.3s ease;
+    }
+
+    .key-container:hover {
+        transform: scale(1.05);
+    }
+
+    h1 {
+        font-size: 1.5rem;
+        margin-bottom: 20px;
+        letter-spacing: 1px;
+    }
+
+    .key-box {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: rgba(255,255,255,0.1);
+        padding: 12px 15px;
+        border-radius: 15px;
+        margin-bottom: 20px;
+        font-weight: bold;
+        font-size: 1rem;
+        user-select: all; /* biar bisa dicopy manual juga */
+    }
+
+    .copy-btn {
+        background: #fff;
+        color: #2575fc;
+        border: none;
+        padding: 8px 12px;
+        border-radius: 10px;
+        cursor: pointer;
+        font-weight: bold;
+        transition: background 0.3s, color 0.3s;
+    }
+
+    .copy-btn:hover {
+        background: #2575fc;
+        color: #fff;
+    }
+
+    .copied-msg {
+        font-size: 0.9rem;
+        color: #00ff99;
+        opacity: 0;
+        transition: opacity 0.3s;
+    }
+
+    .copied-msg.show {
+        opacity: 1;
+    }
+</style>
+</head>
+<body>
+
+<div class="key-container">
+    <h1>Cat3Secret Key System ↓</h1>
+    <div class="key-box" id="keyBox">
+        A6ha628B727kan625V52lAp82A
+        <button class="copy-btn" id="copyBtn">Copy</button>
+    </div>
+    <div class="copied-msg" id="copiedMsg">Copied to clipboard!</div>
+</div>
+
+<script>
+    const copyBtn = document.getElementById('copyBtn');
+    const keyBox = document.getElementById('keyBox');
+    const copiedMsg = document.getElementById('copiedMsg');
+
+    copyBtn.addEventListener('click', () => {
+        const keyText = keyBox.textContent.replace('Copy','').trim();
+        navigator.clipboard.writeText(keyText).then(() => {
+            copiedMsg.classList.add('show');
+            setTimeout(() => {
+                copiedMsg.classList.remove('show');
+            }, 1500);
+        });
+    });
+</script>
+
+</body>
+</html>
